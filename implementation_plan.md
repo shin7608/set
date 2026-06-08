@@ -40,6 +40,7 @@ c:\Antigravity\set\
 │   │   ├── GameBoard.tsx      # 15장 카드 배치 Grid
 │   │   ├── Card.tsx           # 개별 SVG 렌더링 카드 컴포넌트
 │   │   ├── Sidebar.tsx        # 기록 로그 및 컨트롤 버튼
+│   │   ├── HistoryLog.tsx     # 발견한 세트 기록 리스트
 │   │   ├── AnswersModal.tsx   # 정답 리스트 모달 팝업
 │   │   └── Toast.tsx          # 성공/오답/중복 피드백 토스트
 │   ├── hooks/
@@ -52,6 +53,8 @@ c:\Antigravity\set\
 
 ---
 
+### 구성 요소별 변경 상세 계획
+
 #### [NEW] [tailwind.config.ts](file:///c:/Antigravity/set/tailwind.config.ts)
 *   **역할**: 라이트 모드 글래스모피즘 전용 컬러 및 애니메이션 설정.
 *   **주요 확장**:
@@ -60,6 +63,7 @@ c:\Antigravity\set\
         *   `shake`: 오답 선택 시 좌우로 흔들리는 모션.
         *   `successPulse`: 정답 매칭 시 크기가 커졌다가 작아지는 모션.
         *   `dealCard`: 카드 딜링 시 회전하며 페이드인되는 모션.
+        *   `pulseBorder`: 힌트 하이라이트 상태에서 테두리가 부드럽게 점멸하고 뜨는 모션.
 
 #### [NEW] [gameLogic.ts](file:///c:/Antigravity/set/src/utils/gameLogic.ts)
 *   **역할**: React 상태와 의존성 없는 유틸리티 함수 구현.
@@ -73,16 +77,17 @@ c:\Antigravity\set\
 *   **역할**: 게임 엔진 상태 관리 및 조작 로직 캡슐화.
 *   **주요 State**:
     *   `board` (Card[]), `selected` (number[]), `setsFoundCount` (number), `secondsElapsed` (number), `matchedSetKeys` (Set<string>).
-*   **제공 Handler**:
+*   **제공 Handler & Logic**:
     *   `selectCard(index)`: 카드 선택/해제 로직 및 3장 도달 시 자동 검증.
     *   `showHint()`: 현재 보드의 정답 세트 중 첫 번째를 찾아 임시 상태 하이라이트 트리거.
     *   `resetGame()`: 전체 상태 초기화 및 재생성.
+    *   **라운드 자동 완료 감지**: `matchedSetKeys.size === totalSetsOnBoard` 상태가 되면 자동으로 라운드 완료 안내와 함께 보드를 덱으로 회수 및 재딜링.
 
 #### [NEW] [Card.tsx](file:///c:/Antigravity/set/src/components/Card.tsx)
 *   **역할**: 카드 정보를 받아 동적으로 SVG 도형들을 렌더링.
 *   **주요 속성**:
     *   `card`: 모양, 색상, 개수, 음영 데이터 객체.
-    *   `isSelected`: 선택 여부 (Tailwind 링 효과 적용).
+    *   `isSelected`: 선택 여부 (Tailwind 링 및 글로우 효과 적용).
     *   `isHinted`: 힌트 하이라이트 여부 (애니메이션 적용).
     *   `status`: 'success' | 'mismatch' | null (매칭 결과 애니메이션 적용).
 
@@ -103,3 +108,4 @@ c:\Antigravity\set\
 2.  **Tailwind 스타일 검증**: 화이트/라이트 모드 배경 및 글래스모피즘 컴포넌트 마감 상태 확인.
 3.  **정답 확인 기능**: "정답 확인" 클릭 시 모달이 정상 팝업되며 모든 성립 세트 미니어처가 뜨는지 확인.
 4.  **카드 고정 및 중복 검증**: 세트 완성 시 우측 로그엔 기록되되 카드는 그대로 유지되는지, 같은 카드를 다시 고르면 중복 토스트가 잘 뜨는지 확인.
+5.  **라운드 완료 및 자동 전환 검증**: 보드 내에 성립 가능한 모든 세트를 찾아 완료했을 때, 자동으로 오버레이가 나타나며 보드를 리샤플하여 새로운 라운드가 활성화되는지 검증.

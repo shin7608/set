@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme {
+  --font-sans: var(--font-outfit), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  /* Custom Neon Glow Colors */
+  --color-neon-cyan: #0088cc;
+  --color-neon-cyan-glow: rgba(0, 136, 204, 0.25);
+  --color-neon-green: #10b981;
+  --color-neon-green-glow: rgba(16, 185, 129, 0.25);
+  --color-neon-magenta: #db2777;
+  --color-neon-magenta-glow: rgba(219, 39, 119, 0.25);
+
+  /* Set Card Specific Colors */
+  --color-card-red: #ff3366;
+  --color-card-green: #00e676;
+  --color-card-purple: #b300ff;
+
+  /* Custom Animations */
+  --animate-shake: error-shake 0.5s ease-in-out forwards;
+  --animate-success-pulse: success-pulse 0.4s ease-out forwards;
+  --animate-deal-card: deal-card 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+  --animate-pulse-border: pulse-border 1.2s infinite ease-in-out;
+  --animate-slide-in: slide-in 0.3s ease forwards;
+  --animate-pop-in: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+
+  @keyframes error-shake {
+    0%, 100% {
+      transform: translateX(0);
+      border-color: #db2777;
+      box-shadow: 0 0 15px rgba(219, 39, 119, 0.25);
+      background-color: rgba(255, 0, 127, 0.05);
+    }
+    20%, 60% {
+      transform: translateX(-6px);
+    }
+    40%, 80% {
+      transform: translateX(6px);
+    }
+  }
+
+  @keyframes success-pulse {
+    0% {
+      transform: scale(1);
+      border-color: #10b981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+      background-color: rgba(57, 255, 20, 0.05);
+    }
+    50% {
+      transform: scale(1.06);
+      border-color: #10b981;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+      background-color: rgba(57, 255, 20, 0.2);
+    }
+    100% {
+      transform: scale(0.9);
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes deal-card {
+    from {
+      opacity: 0;
+      transform: scale(0.7) translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes pulse-border {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Base Body Style */
+body {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+/* Background Stars overlay */
+.stars-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  opacity: 1;
+  z-index: 0;
+}
+
+/* Glassmorphism panel base */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Discovered Sets Scrollbar customization */
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
